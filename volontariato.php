@@ -1,0 +1,137 @@
+<?php
+session_start();
+
+//l'utente deve essere loggato
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit;
+}
+
+$is_logged_in = true; 
+$username = $_SESSION['username'];
+?>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volontariato - Gattile</title>
+    <link rel="stylesheet" href="assets/css/style.css"> 
+    <style>
+        .user-status { position: absolute; top: 10px; right: 20px; font-weight: bold; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; max-width: 300px; padding: 8px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.php">Home</a>
+            <a href="adozioni.php">Adottami</a>
+            <a href="volontariato.php">Volontariato</a>
+            <?php if (isset($_SESSION['is_admin']) && $_SESSION['is_admin']): ?>
+                <a href="inserimento_gatti.php">Inserisci Gatto</a>
+            <?php endif; ?>
+        </nav>
+        
+        <div class="user-status">
+            Utente: <?php echo htmlspecialchars($username); ?>
+            <?php if ($is_logged_in): ?>
+                | <a href="logout.php">Logout</a>
+            <?php else: ?>
+                | <a href="login.php">Accedi</a>
+            <?php endif; ?>
+        </div>
+    </header>
+
+    <main>
+        <h1>Prenota un turno di Volontariato</h1>
+        <p>Aiutaci a prenderci cura dei nostri piccoli ospiti! Puoi prenotare un turno di mezza giornata.</p>
+        
+        <?php if (isset($_GET['successo'])): ?>
+            <div style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 15px; max-width: 400px;">
+                Turno prenotato con successo! Ti aspettiamo al gattile.
+            </div>
+        <?php endif; ?>
+
+        <?php if (isset($_GET['errore']) && $_GET['errore'] == 'gia_prenotato'): ?>
+            <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px; max-width: 400px;">
+                Errore: Hai già prenotato un turno per questa fascia oraria.
+            </div>
+        <?php endif; ?>
+
+        <section id="sezione-volontariato">
+            <?php if ($is_logged_in): ?>
+                <form id="formVolontariato" method="post" action="api/processa_turno.php">
+                    <div class="form-group">
+                        <label for="data_turno">Seleziona il giorno:</label>
+                        <input type="date" id="data_turno" name="data_turno" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orario">Fascia oraria disponibile:</label>
+                        <select id="orario" name="orario" required disabled>
+                            <option value="">-- Seleziona prima una data --</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" id="btn-prenota" disabled style="padding: 10px 20px;">Prenota Turno</button>
+                </form>
+            <?php else: ?>
+                <p><em>Per poter prenotare un turno di volontariato, ti invitiamo a effettuare prima l'<a href="login.php">accesso o la registrazione</a>.</em></p>
+            <?php endif; ?>
+        </section>
+    </main>
+
+    <?php if ($is_logged_in): ?>
+    <script>
+        const inputData = document.getElementById('data_turno');
+        // Impedisce di selezionare giorni passati
+        inputData.min = new Date().toISOString().split("T")[0];
+
+        inputData.addEventListener('change', function() {
+            const dataSelezionata = this.value;
+            const selectFascia = document.getElementById('orario');
+            const btnPrenota = document.getElementById('btn-prenota');
+            
+            selectFascia.innerHTML = '<option value="">Verifica in corso...</option>';
+            selectFascia.disabled = true;
+            btnPrenota.disabled = true;
+
+            fetch(`api/check_turni.php?data=${dataSelezionata}`)
+                .then(response => response.json())
+                .then(disponibilita => {
+                    selectFascia.innerHTML = '<option value="">-- Scegli un turno --</option>';
+                    selectFascia.disabled = false;
+                    btnPrenota.disabled = false;
+
+                    const fasce = [
+                        { orario: '09:00:00', label: 'Mattina (09:00 - 13:00)' },
+                        { orario: '14:00:00', label: 'Pomeriggio (14:00 - 18:00)' }
+                    ];
+
+                    fasce.forEach(fascia => {
+                        const iscritti = disponibilita[fascia.orario] || 0;
+                        const option = document.createElement('option');
+                        option.value = fascia.orario;
+                        
+                        if (iscritti >= 2) {
+                            option.textContent = `${fascia.label} - COMPLETO`;
+                            option.disabled = true;
+                        } else {
+                            option.textContent = `${fascia.label} - (${2 - iscritti} posti liberi)`;
+                        }
+                        selectFascia.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Errore:', error);
+                    selectFascia.innerHTML = '<option value="">Errore server</option>';
+                });
+        });
+    </script>
+    <?php endif; ?>
+</body>
+</html>

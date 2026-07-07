@@ -14,7 +14,6 @@ $is_logged_in = isset($_SESSION['username']);
     <link rel="stylesheet" crossorigin href="/sitoGattile/frontend/dist/assets/index-C8QtqEuk.css">
     
     <style>
-        /* Stile veloce per mettere lo username in alto a destra (puoi spostarlo nel tuo style.css) */
         .user-status {
             position: absolute;
             top: 10px;
@@ -29,6 +28,11 @@ $is_logged_in = isset($_SESSION['username']);
         <nav>
             <a href="index.php">Home</a>
             <a href="adozioni.php">Adottami</a>
+            <a href="volontariato.php">Volontariato</a>
+            
+            <?php if (isset($_SESSION['is_admin']) && $_SESSION['is_admin']): ?>
+                <a href="inserimento_gatti.php">Inserisci Gatto</a>
+            <?php endif; ?>
         </nav>
         
         <!-- Requisito PDF: Indicazione username o "non loggato" in alto a destra -->
@@ -47,7 +51,7 @@ $is_logged_in = isset($_SESSION['username']);
         <p>Seleziona un gatto dalle card sottostanti e prenota una visita.</p>
         
         <!-- Componente React -->
-        <script type="module" src="frontend/dist/assets/index-C1oHTUwV.js"></script>
+        <script type="module" src="frontend/dist/assets/index-CEtPQdl4.js"></script>
         <div id="root"></div>
 
         <section id="sezione-prenotazione">
@@ -78,18 +82,21 @@ $is_logged_in = isset($_SESSION['username']);
     </footer>
 
     <script>
-        // Logica CustomEvent (Perfetta!)
-        document.addEventListener('gattoSelezionato', function(e) {
-            const { gattoId, nome } = e.detail;
+        // Ascoltiamo il nuovo evento 'gattiSelezionati' che riceve un array
+        document.addEventListener('gattiSelezionati', function(e) {
+            const gattiScelti = e.detail; // Array es: [{id: 1, nome: "Fuffi"}, {id: 2, nome: "Leo"}]
             
             const gattoIdInput = document.getElementById('gatto_id');
             const gattoNomeInput = document.getElementById('gatto_nome');
             
-            // Verifichiamo che il form esista nel DOM (potrebbe non esserci se l'utente non è loggato)
             if(gattoIdInput && gattoNomeInput) {
-                gattoIdInput.value = gattoId;
-                gattoNomeInput.value = nome;
-                console.log("Gatto selezionato ricevuto:", nome);
+                // Creiamo una stringa di ID separata da virgole (es: "1,2") utile per il database
+                gattoIdInput.value = gattiScelti.map(g => g.id).join(',');
+                
+                // Creiamo una stringa di Nomi separata da virgole (es: "Fuffi, Leo") utile per l'utente
+                gattoNomeInput.value = gattiScelti.map(g => g.nome).join(', ');
+                
+                console.log("Gatti pronti per la prenotazione:", gattoNomeInput.value);
             }
         });
     </script>

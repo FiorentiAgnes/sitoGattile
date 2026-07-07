@@ -1,1 +1,138 @@
-<h1>Pagina amministratore!</h1>
+<?php
+session_start();
+require_once 'config/db.php';
+
+if (!isset($_SESSION['username']) || !isset($_SESSION['is_admin']) || !$_SESSION['is_admin']) {
+    header("Location: login.php");
+    exit;
+}
+$username = $_SESSION['username'];
+
+// Peschiamo tutti i gatti per popolare la tendina di modifica
+$pdo = getDbConnection('lecture');
+$lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Area Admin - Gestione Gatti</title>
+    <link rel="stylesheet" href="assets/css/style.css"> 
+    <style>
+        .user-status { position: absolute; top: 10px; right: 20px; font-weight: bold; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 600px; }
+        .form-group { margin-bottom: 10px; }
+        .form-group label { display: block; font-weight: bold; font-size: 0.9em; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; box-sizing: border-box;}
+        .full-width { grid-column: 1 / -1; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.php">Home</a>
+            <a href="adozioni.php">Adottami</a>
+            <a href="volontariato.php">Volontariato</a>
+            <a href="inserimento_gatti.php">Gestione Gatti</a>
+        </nav>
+        <div class="user-status">
+            Admin: <?php echo htmlspecialchars($username); ?> | <a href="logout.php">Logout</a>
+        </div>
+    </header>
+
+    <main>
+        <h1 id="titolo_form">Inserimento Nuovo Ospite</h1>
+        
+        <div style="background: #fff9f0; padding: 15px; border-radius: 8px; max-width: 600px; margin-bottom: 20px; border: 1px solid #ff9800;">
+            <label for="selettore_modifica"><strong>Vuoi modificare un gatto esistente?</strong></label><br>
+            <select id="selettore_modifica" style="width: 100%; padding: 8px; margin-top: 5px;">
+                <option value="">-- NO, CREA UN NUOVO GATTO --</option>
+                <?php foreach($lista_gatti as $g): ?>
+                    <option value="<?php echo $g['id']; ?>"><?php echo htmlspecialchars($g['nome']); ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+
+        <?php if (isset($_GET['successo'])): ?>
+            <div style="color: green; border: 1px solid green; padding: 10px; max-width: 600px; margin-bottom: 15px;">Operazione completata con successo!</div>
+        <?php endif; ?>
+        
+        <div id="error-message" style="color: red; display: none; margin-bottom: 15px; border: 1px solid red; padding: 10px; max-width: 600px;"></div>
+
+        <form id="formGestione" action="api/processa_inserimento.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" id="gatto_id" name="gatto_id" value="">
+
+            <div class="form-grid">
+                <div class="form-group"><label>Nome:</label><input type="text" id="nome" name="nome" required></div>
+                <div class="form-group"><label>Razza:</label><input type="text" id="razza" name="razza" required></div>
+                
+                <div class="form-group">
+                    <label>Sesso:</label>
+                    <select id="sesso" name="sesso" required>
+                        <option value="M">Maschio</option><option value="F">Femmina</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Età (mesi):</label><input type="number" id="eta" name="eta" required></div>
+                
+                <div class="form-group"><label>Colore Mantello:</label><input type="text" id="colore_mantello" name="colore_mantello" required></div>
+                <div class="form-group">
+                    <label>Lunghezza Pelo:</label>
+                    <select id="lunghezza_pelo" name="lunghezza_pelo" required>
+                        <option value="Corto">Corto</option><option value="Medio">Medio</option><option value="Lungo">Lungo</option>
+                    </select>
+                </div>
+                
+                <div class="form-group"><label>Colore Occhi:</label><input type="text" id="colore_occhi" name="colore_occhi" required></div>
+                <div class="form-group"><label>Peso (Kg):</label><input type="number" step="0.1" id="peso" name="peso" required></div>
+                
+                <div class="form-group full-width"><label>Data Arrivo:</label><input type="date" id="data_arrivo" name="data_arrivo" required></div>
+                
+                <div class="form-group full-width">
+                    <label>Descrizione / Storia:</label>
+                    <textarea id="descrizione" name="descrizione" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group full-width" style="background: #eef; padding: 10px; border-radius: 5px;">
+                    <label>Carica/Aggiorna Foto (solo JPG/PNG):</label>
+                    <input type="file" id="foto_gatto" name="foto_gatto" accept="image/jpeg, image/png">
+                    <small>Se non carichi nulla, manterrà l'immagine precedente (o il placeholder).</small>
+                </div>
+            </div>
+            
+            <button type="submit" id="btn_submit" style="padding: 10px 20px; margin-top: 15px; font-weight: bold; background-color: #ff9800; color: white; border: none; border-radius: 5px; cursor: pointer;">Aggiungi Gatto</button>
+        </form>
+    </main>
+
+    <script>
+        // JS per l'autocompilazione del modulo
+        const gattiData = <?php echo json_encode($lista_gatti); ?>;
+        const form = document.getElementById('formGestione');
+        const selectModifica = document.getElementById('selettore_modifica');
+
+        selectModifica.addEventListener('change', function() {
+            if (this.value === '') {
+                form.reset();
+                document.getElementById('gatto_id').value = '';
+                document.getElementById('titolo_form').innerText = "Inserimento Nuovo Ospite";
+                document.getElementById('btn_submit').innerText = "Aggiungi Gatto";
+            } else {
+                const gatto = gattiData.find(g => g.id == this.value);
+                document.getElementById('gatto_id').value = gatto.id;
+                document.getElementById('nome').value = gatto.nome;
+                document.getElementById('razza').value = gatto.razza;
+                document.getElementById('sesso').value = gatto.sesso;
+                document.getElementById('eta').value = gatto.eta;
+                document.getElementById('colore_mantello').value = gatto.colore_mantello;
+                document.getElementById('lunghezza_pelo').value = gatto.lunghezza_pelo;
+                document.getElementById('colore_occhi').value = gatto.colore_occhi;
+                document.getElementById('peso').value = gatto.peso;
+                document.getElementById('data_arrivo').value = gatto.data_arrivo;
+                document.getElementById('descrizione').value = gatto.descrizione;
+                
+                document.getElementById('titolo_form').innerText = "Modifica Dati: " + gatto.nome;
+                document.getElementById('btn_submit').innerText = "Salva Modifiche";
+            }
+        });
+    </script>
+</body>
+</html>
