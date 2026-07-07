@@ -23,6 +23,11 @@ $saved_username = isset($_COOKIE['ricordami']) ? $_COOKIE['ricordami'] : '';
 </head>
 <body>
     <h2>Accedi al portale</h2>
+    <?php if (isset($_GET['msg']) && $_GET['msg'] == 'registrazione_ok'): ?>
+        <div style="color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+            Registrazione completata con successo! Ora puoi accedere.
+        </div>
+    <?php endif; ?>
     
     <?php if (isset($_GET['errore'])): ?>
         <p style="color: red;">Credenziali non valide. Riprova.</p>

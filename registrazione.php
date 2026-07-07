@@ -1,54 +1,86 @@
+<?php
+session_start();
+
+// LOGICA: Se un utente è già loggato, non ha senso che si registri di nuovo
+if (isset($_SESSION['username'])) {
+    header("Location: index.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrazione - Gattile</title>
-    
+    <link rel="stylesheet" href="assets/css/style.css"> 
 </head>
 <body>
-    <main style="max-width: 600px; margin: 0 auto; padding: 20px;">
+    <header>
+        <nav>
+            <a href="index.php">Home</a>
+            <a href="adozioni.php">Adottami</a>
+            <a href="volontariato.php">Volontariato</a>
+        </nav>
+        <div class="user-status">
+            Utente: non loggato | <a href="login.php">Accedi</a>
+        </div>
+    </header>
+
+    <main>
         <h1>Registrazione Nuovo Utente</h1>
-        <!--errori-->
-        <div id="error-message" style="color: red; background: #ffe6e6; padding: 10px; margin-bottom: 15px; display: none; border: 1px solid red; border-radius: 5px;"></div>
+        <p>Unisciti alla nostra community per poter adottare i nostri amici a quattro zampe o fare volontariato!</p>
+
+        <?php if (isset($_GET['errore']) && $_GET['errore'] == 'username'): ?>
+            <div style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+                <strong>Errore:</strong> Questo username è già stato scelto. Scegline un altro.
+            </div>
+        <?php endif; ?>
+
+        <div id="error-message" style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; margin-bottom: 20px; border-radius: 5px; display: none;"></div>
         
         <form id="formRegistrazione" action="api/processa_registrazione.php" method="POST">
-            <div style="margin-bottom: 10px;">
-                <label for="nome">Nome:</label><br>
-                <input type="text" id="nome" name="nome" required style="width: 100%;">
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
             </div>
 
-            <div style="margin-bottom: 10px;">
-                <label for="cognome">Cognome:</label><br>
-                <input type="text" id="cognome" name="cognome" required style="width: 100%;">
+            <div class="form-group">
+                <label for="cognome">Cognome:</label>
+                <input type="text" id="cognome" name="cognome" required>
             </div>
 
-            <div style="margin-bottom: 10px;">
-                <label for="indirizzo">Indirizzo:</label><br>
-                <input type="text" id="indirizzo" name="indirizzo" required style="width: 100%;">
+            <div class="form-group">
+                <label for="indirizzo">Indirizzo:</label>
+                <input type="text" id="indirizzo" name="indirizzo" required>
             </div>
 
-            <div style="margin-bottom: 10px;">
-                <label for="username">Username:</label><br>
-                <input type="text" id="username" name="username" required style="width: 100%;">
-                <small style="color: gray;">Deve cominciare con una lettera.</small>
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+                <small style="color: gray; display: block; margin-top: 5px;">Deve cominciare con una lettera.</small>
             </div>
 
-            <div style="margin-bottom: 10px;">
-                <label for="password">Password:</label><br>
-                <input type="password" id="password" name="password" required style="width: 100%;">
-                <small style="color: gray;">Da 8 a 16 caratteri, almeno: 1 maiuscola, 1 minuscola, 1 numero, 1 carattere speciale.</small>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                <small style="color: gray; display: block; margin-top: 5px;">Da 8 a 16 caratteri. Almeno: 1 MAIUSCOLA, 1 minuscola, 1 numero, 1 carattere speciale.</small>
             </div>
 
-            <div style="margin-bottom: 15px;">
-                <label for="conferma_password">Conferma Password:</label><br>
-                <input type="password" id="conferma_password" name="conferma_password" required style="width: 100%;">
+            <div class="form-group">
+                <label for="conferma_password">Conferma Password:</label>
+                <input type="password" id="conferma_password" name="conferma_password" required>
             </div>
 
-            <button type="submit" style="padding: 10px 20px; cursor: pointer;">Registrati</button>
+            <button type="submit">Registrati</button>
+            <p style="margin-top: 15px; font-size: 0.9em;">Hai già un account? <a href="login.php">Accedi qui</a>.</p>
         </form>
     </main>
 
-    <script src="assets/js/validazione.js"></script> <!--script vanilla JS-->
+    <footer>
+        <p>&copy; 2026 Gattile - Politecnico di Torino</p>
+    </footer>
+
+    <script src="assets/js/validazione.js"></script> 
 </body>
 </html>

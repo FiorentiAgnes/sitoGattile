@@ -30,8 +30,13 @@ $is_logged_in = isset($_SESSION['username']);
             <a href="adozioni.php">Adottami</a>
             <a href="volontariato.php">Volontariato</a>
             
+            <?php if (isset($_SESSION['username'])): ?>
+                <a href="mie_prenotazioni.php">Le Mie Prenotazioni</a>
+            <?php endif; ?>
+            
             <?php if (isset($_SESSION['is_admin']) && $_SESSION['is_admin']): ?>
-                <a href="inserimento_gatti.php">Inserisci Gatto</a>
+                <a href="inserimento_gatti.php">Gestione Gatti</a>
+                <a href="admin_prenotazioni.php">Prenotazioni Utenti</a>
             <?php endif; ?>
         </nav>
         
@@ -56,6 +61,11 @@ $is_logged_in = isset($_SESSION['username']);
 
         <section id="sezione-prenotazione">
             <h2>Prenota una visita conoscitiva</h2>
+            <?php if (isset($_GET['successo'])): ?>
+                <div style="color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; padding: 15px; margin-bottom: 20px; border-radius: 5px; font-weight: bold;">
+                    Visita prenotata con successo! I nostri mici ti aspettano.
+                </div>
+            <?php endif; ?>
             
             <?php if ($is_logged_in): ?>
                 <!-- Il form è visibile solo se l'utente è loggato -->

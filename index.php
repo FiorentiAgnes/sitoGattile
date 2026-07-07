@@ -40,8 +40,14 @@ try {
             <a href="index.php">Home</a>
             <a href="adozioni.php">Adottami</a>
             <a href="volontariato.php">Volontariato</a>
+            
+            <?php if (isset($_SESSION['username'])): ?>
+                <a href="mie_prenotazioni.php">Le Mie Prenotazioni</a>
+            <?php endif; ?>
+            
             <?php if (isset($_SESSION['is_admin']) && $_SESSION['is_admin']): ?>
                 <a href="inserimento_gatti.php">Gestione Gatti</a>
+                <a href="admin_prenotazioni.php">Prenotazioni Utenti</a>
             <?php endif; ?>
         </nav>
         
