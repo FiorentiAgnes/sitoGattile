@@ -141,6 +141,25 @@ $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::F
                 document.getElementById('btn_submit').innerText = "Salva Modifiche";
             }
         });
+        form.addEventListener('submit', function(e) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.style.display = 'none';
+            errorDiv.innerHTML = '';
+            let errori = [];
+
+            const eta = document.getElementById('eta').value;
+            const peso = document.getElementById('peso').value;
+
+            if (eta < 0) errori.push("Errore: L'età non può essere un numero negativo.");
+            if (peso <= 0) errori.push("Errore: Il peso deve essere maggiore di zero.");
+
+            if (errori.length > 0) {
+                e.preventDefault(); // Blocca l'invio
+                errorDiv.innerHTML = errori.join('<br>');
+                errorDiv.style.display = 'block';
+            }
+        });
+        
     </script>
 </body>
 </html>

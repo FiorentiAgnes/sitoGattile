@@ -1,14 +1,8 @@
 <?php
 session_start();
 
-//l'utente deve essere loggato
-if (!isset($_SESSION['username'])) {
-    header("Location: login.php");
-    exit;
-}
-
-$is_logged_in = true; 
-$username = $_SESSION['username'];
+$is_logged_in = isset($_SESSION['username']); 
+$username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -136,6 +130,37 @@ $username = $_SESSION['username'];
                     console.error('Errore:', error);
                     selectFascia.innerHTML = '<option value="">Errore server</option>';
                 });
+        });
+        document.getElementById('formVolontariato').addEventListener('submit', function(e) {
+            e.preventDefault(); // Blocchiamo l'invio standard della pagina
+            
+            const btnPrenota = document.getElementById('btn-prenota');
+            btnPrenota.disabled = true;
+            btnPrenota.innerText = "Prenotazione...";
+
+            const formData = new FormData(this);
+
+            fetch('api/processa_turno.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    // INTERCETTATO ERRORE JSON! Lo mostriamo con un alert Vanilla JS
+                    alert("⚠️ ERRORE PRENOTAZIONE:\n" + data.error);
+                    btnPrenota.disabled = false;
+                    btnPrenota.innerText = "Prenota Turno";
+                } else if (data.success) {
+                    // Tutto ok, ricarichiamo la pagina per mostrare il banner verde
+                    window.location.href = "volontariato.php?successo=1";
+                }
+            })
+            .catch(err => {
+                alert("Errore di connessione al server.");
+                btnPrenota.disabled = false;
+                btnPrenota.innerText = "Prenota Turno";
+            });
         });
     </script>
     <?php endif; ?>

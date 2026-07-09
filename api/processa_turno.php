@@ -1,9 +1,10 @@
 <?php
 session_start();
 require_once '../config/db.php';
+header('Content-Type: application/json'); // Fondamentale! Diciamo che rispondiamo in JSON
 
 if (!isset($_SESSION['username'])) {
-    header("Location: ../login.php");
+    echo json_encode(["error" => "Utente non loggato"]);
     exit;
 }
 
@@ -13,7 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_SESSION['username'];
 
     if (!$data_turno || !$orario) {
-        die("Errore: Dati mancanti.");
+        echo json_encode(["error" => "Dati mancanti."]);
+        exit;
     }
 
     $fascia_oraria_datetime = $data_turno . ' ' . $orario;
@@ -21,40 +23,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $pdo = getDbConnection('modifier'); 
         
-        // 1. Ricaviamo l'utente_id partendo dallo username in sessione
         $stmtUser = $pdo->prepare("SELECT id FROM utenti WHERE username = ?");
         $stmtUser->execute([$username]);
         $utente_id = $stmtUser->fetchColumn();
 
-        if (!$utente_id) {
-            die("Errore critico: Impossibile trovare l'ID utente.");
-        }
-
-        // 2. Controllo di sicurezza: verifichiamo che ci siano posti (se bypassano JS)
         $checkStmt = $pdo->prepare("SELECT COUNT(*) FROM turni_volontariato WHERE fascia_oraria = ?");
         $checkStmt->execute([$fascia_oraria_datetime]);
         
         if ($checkStmt->fetchColumn() >= 2) {
-            die("Spiacenti, mentre compilavi il form qualcun altro ha prenotato l'ultimo posto disponibile in questo turno. Torna indietro.");
+            // ECCO IL JSON DI ERRORE RICHIESTO DAL PROF!
+            echo json_encode(["error" => "Spiacenti, il limite di 2 volontari è già stato raggiunto per questo turno."]);
+            exit;
         }
 
-        // 3. Inserimento del turno di volontariato
         $stmt = $pdo->prepare("INSERT INTO turni_volontariato (utente_id, fascia_oraria) VALUES (?, ?)");
         $stmt->execute([$utente_id, $fascia_oraria_datetime]);
 
-        header("Location: ../volontariato.php?successo=1");
+        echo json_encode(["success" => true]);
         exit;
 
     } catch (PDOException $e) {
-        // Se si scatena l'errore 23000, significa che si è attivato il tuo 'vincolo_unico_turno'
         if ($e->getCode() == 23000) {
-            header("Location: ../volontariato.php?errore=gia_prenotato");
+            echo json_encode(["error" => "Hai già prenotato un turno per questa fascia oraria."]);
             exit;
         }
-        die("Errore di connessione o inserimento: " . $e->getMessage());
+        echo json_encode(["error" => "Errore di connessione o inserimento."]);
     }
-} else {
-    header("Location: ../volontariato.php");
-    exit;
 }
 ?>
