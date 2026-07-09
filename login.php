@@ -18,6 +18,7 @@ $saved_username = isset($_COOKIE['ricordami']) ? $_COOKIE['ricordami'] : '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Gattile</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
 </head>
 <body>
@@ -33,8 +34,8 @@ $saved_username = isset($_COOKIE['ricordami']) ? $_COOKIE['ricordami'] : '';
     </header>
 
     <main>
-        <h1>Accedi al portale</h1>
-        <p>Inserisci le tue credenziali per prenotare visite o turni di volontariato.</p>
+        <h1>Accedi al tuo profilo</h1>
+        <p>Bentornato! Inserisci le tue credenziali per gestire le tue visite programmate o per iscriverti ai turni di volontariato</p>
         
         <?php if (isset($_GET['errore'])): ?>
             <div style="color: #721c24; background-color: #f8d7da; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
@@ -71,7 +72,23 @@ $saved_username = isset($_COOKIE['ricordami']) ? $_COOKIE['ricordami'] : '';
     </main>
 
     <footer>
-        <p>&copy; 2026 Gattile - Politecnico di Torino</p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dove Siamo</h3>
+                <p>Via dei Gatti, 5 - 10118 Torino (TO)</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contatti</h3>
+                <p>Email: adozioni@gattile.it - Tel: +39 123456789</p>
+            </div>
+            <div class="footer-section">
+                <h3>Orari Visite</h3>
+                <p>Lun - Sab: 09:00 - 18:00 - Domenica: Chiuso</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026  Gattile </p>
+        </div>
     </footer>
 
     <script src="assets/js/login.js"></script>

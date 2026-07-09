@@ -56,8 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
 
         } else {
-            //credenziali errate
-            header("Location: login.php?errore=1");
+            //credenziali errate: aggiunto ../
+            header("Location: ../login.php?errore=1");
             exit;
         }
 
@@ -65,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Errore di connessione al database: " . $e->getMessage());
     }
 } else {
-    header("Location: login.php");
+    // aggiunto ../
+    header("Location: ../login.php");
     exit;
 }
 ?>

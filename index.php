@@ -22,16 +22,9 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Gattile</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
-    <style>
-        .user-status { position: absolute; top: 10px; right: 20px; font-weight: bold; }
-        .ultimi-arrivi-container { display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
-        
-        /* Stili aggiornati per renderle identiche a quelle di React */
-        .gatto-card { border: 2px dashed #ff9800; border-radius: 8px; padding: 15px; width: 300px; background-color: #fff9f0; }
-        .gatto-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
-        .info-grid { font-size: 0.9em; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 10px 0; }
-    </style>
+    
 </head>
 <body>
 
@@ -62,15 +55,15 @@ try {
     </header>
 
     <main>
-        <h1>Benvenuti al Gattile!</h1>
-        <p>Il nostro obiettivo è trovare una famiglia amorevole per ogni gatto abbandonato. 
-        Qui potrai visualizzare i nostri ospiti, prenotare una visita conoscitiva e, se lo desideri, 
-        darci una mano come volontario.</p>
+        <h1>Benvenuti al Gattile!🐾</h1>
+        <p>Ogni giorno ci dedichiamo con amore alla cura dei gatti meno fortunati, 
+            curandoli e preparandoli a una nuova vita. 
+            Scopri chi sta aspettando proprio te</p>
         
-        <hr style="margin: 30px 0;">
+        
 
-        <h2>I Nostri Ultimi Arrivi 🐾</h2>
-        <p>Scopri i due nuovi pelosetti che sono appena entrati a far parte della nostra famiglia:</p>
+        <h2>I Nuovi Ospiti in Cerca di Casa🐾</h2>
+        <p>Scopri i due nuovi arrivati nella nostra famiglia:</p>
 
         <?php if (isset($errore_db)): ?>
             <p style="color: red;"><?php echo $errore_db; ?></p>
@@ -117,7 +110,23 @@ try {
     </main>
 
     <footer>
-        <p>&copy; 2026 Gattile - Politecnico di Torino</p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dove Siamo</h3>
+                <p>Via dei Gatti, 5 - 10118 Torino (TO)</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contatti</h3>
+                <p>Email: adozioni@gattile.it - Tel: +39 123456789</p>
+            </div>
+            <div class="footer-section">
+                <h3>Orari Visite</h3>
+                <p>Lun - Sab: 09:00 - 18:00 - Domenica: Chiuso</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026  Gattile </p>
+        </div>
     </footer>
 
 </body>

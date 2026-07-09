@@ -10,13 +10,9 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Volontariato - Gattile</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
-    <style>
-        .user-status { position: absolute; top: 10px; right: 20px; font-weight: bold; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-weight: bold; }
-        .form-group input, .form-group select { width: 100%; max-width: 300px; padding: 8px; }
-    </style>
+    
 </head>
 <body>
 
@@ -47,8 +43,8 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
     </header>
 
     <main>
-        <h1>Prenota un turno di Volontariato</h1>
-        <p>Aiutaci a prenderci cura dei nostri piccoli ospiti! Puoi prenotare un turno di mezza giornata.</p>
+        <h1>Dona il Tuo Tempo🐾</h1>
+        <p>Il tuo tempo è il regalo più prezioso per i nostri amici a quattro zampe. Offrendo anche solo mezza giornata potrai aiutarci a nutrirli, spazzolarli, pulire gli spazi e, soprattutto, riempirli di coccole.</p>
         
         <?php if (isset($_GET['successo'])): ?>
             <div style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 15px; max-width: 400px;">
@@ -84,6 +80,25 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
             <?php endif; ?>
         </section>
     </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dove Siamo</h3>
+                <p>Via dei Gatti, 5 - 10118 Torino (TO)</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contatti</h3>
+                <p>Email: adozioni@gattile.it - Tel: +39 123456789</p>
+            </div>
+            <div class="footer-section">
+                <h3>Orari Visite</h3>
+                <p>Lun - Sab: 09:00 - 18:00 - Domenica: Chiuso</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026  Gattile </p>
+        </div>
+    </footer>
 
     <?php if ($is_logged_in): ?>
     <script>
