@@ -47,7 +47,7 @@ $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::F
         
         <div style="background: #fff9f0; padding: 15px; border-radius: 8px; max-width: 600px; margin-bottom: 20px; border: 1px solid #ff9800;">
             <label for="selettore_modifica"><strong>Vuoi modificare un gatto esistente?</strong></label><br>
-            <select id="selettore_modifica" style="width: 100%; padding: 8px; margin-top: 5px;">
+            <select id="selettore_modifica">
                 <option value=""> NO, INSERISCI UN NUOVO GATTO </option>
                 <?php foreach($lista_gatti as $g): ?>
                     <option value="<?php echo $g['id']; ?>"><?php echo htmlspecialchars($g['nome']); ?></option>
@@ -100,8 +100,7 @@ $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::F
                     <small>Se non carichi nulla, manterrà l'immagine precedente.</small>
                 </div>
             </div>
-            
-            <button type="submit" id="btn_submit" style="padding: 10px 20px; margin-top: 15px; font-weight: bold; background-color: #ff9800; color: white; border: none; border-radius: 5px; cursor: pointer;">Aggiungi Gatto</button>
+            <button type="submit" id="btn_submit">Aggiungi Gatto</button>
         </form>
     </main>
     <footer>

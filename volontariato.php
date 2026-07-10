@@ -73,7 +73,7 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
                         </select>
                     </div>
                     
-                    <button type="submit" id="btn-prenota" disabled style="padding: 10px 20px;">Prenota Turno</button>
+                    <button type="submit" id="btn-prenota" disabled>Prenota Turno</button>
                 </form>
             <?php else: ?>
                 <p><em>Per poter prenotare un turno di volontariato, ti invitiamo a effettuare prima l'<a href="login.php">accesso o la registrazione</a>.</em></p>
