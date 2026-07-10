@@ -2,7 +2,6 @@
 session_start();
 require_once 'config/db.php';
 
-// Se non sei loggato, via da qui!
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit;
@@ -12,16 +11,14 @@ $username = $_SESSION['username'];
 $is_admin = isset($_SESSION['is_admin']) && $_SESSION['is_admin'];
 
 try {
-    // Usiamo l'utente di sola lettura
+   
     $pdo = getDbConnection('lecture');
-    
-    // 1. Ricaviamo l'ID dell'utente loggato
     $stmtUser = $pdo->prepare("SELECT id FROM utenti WHERE username = ?");
     $stmtUser->execute([$username]);
     $utente_id = $stmtUser->fetchColumn();
 
-    // 2. Query per le visite (incrociamo prenotazioni, gatti_scelti e gatti)
-    // Usiamo GROUP_CONCAT per unire in una sola riga tutti i gatti scelti per una singola visita!
+    //query visite 
+    //GROUP_CONCAT: per unire in una sola riga tutti i gatti scelti per una singola visita
     $sqlVisite = "SELECT pv.data_ora, GROUP_CONCAT(g.nome SEPARATOR ', ') as gatti_scelti 
                   FROM prenotazioni_visite pv 
                   JOIN visita_gatti vg ON pv.id = vg.prenotazione_id 
@@ -33,7 +30,7 @@ try {
     $stmtVisite->execute([$utente_id]);
     $mie_visite = $stmtVisite->fetchAll(PDO::FETCH_ASSOC);
 
-    // 3. Query per i turni di volontariato
+    //query turni di volontariato
     $sqlTurni = "SELECT fascia_oraria FROM turni_volontariato WHERE utente_id = ? ORDER BY fascia_oraria DESC";
     $stmtTurni = $pdo->prepare($sqlTurni);
     $stmtTurni->execute([$utente_id]);
@@ -47,7 +44,7 @@ try {
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>Le Mie Prenotazioni - Gattile</title>
+    <title>Le Mie Prenotazioni </title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
     

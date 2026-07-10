@@ -1,7 +1,7 @@
 <?php
 session_start();
 require_once '../config/db.php';
-header('Content-Type: application/json'); // Fondamentale! Diciamo che rispondiamo in JSON
+header('Content-Type: application/json');
 
 if (!isset($_SESSION['username'])) {
     echo json_encode(["error" => "Utente non loggato"]);
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $checkStmt->execute([$fascia_oraria_datetime]);
         
         if ($checkStmt->fetchColumn() >= 2) {
-            // ECCO IL JSON DI ERRORE RICHIESTO DAL PROF!
+            //errore del limite di 2 volontari 
             echo json_encode(["error" => "Spiacenti, il limite di 2 volontari è già stato raggiunto per questo turno."]);
             exit;
         }

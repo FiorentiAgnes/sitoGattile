@@ -2,7 +2,7 @@
 session_start();
 require_once 'config/db.php';
 
-// Sicurezza: Solo Admin!
+//solo admin
 if (!isset($_SESSION['username']) || !isset($_SESSION['is_admin']) || !$_SESSION['is_admin']) {
     header("Location: login.php");
     exit;
@@ -13,7 +13,7 @@ $username = $_SESSION['username'];
 try {
     $pdo = getDbConnection('lecture');
     
-    // 1. Tutte le visite (con Nome, Cognome e Username di chi ha prenotato)
+    //visite
     $sqlVisite = "SELECT pv.data_ora, u.nome, u.cognome, u.username, GROUP_CONCAT(g.nome SEPARATOR ', ') as gatti_scelti 
                   FROM prenotazioni_visite pv 
                   JOIN utenti u ON pv.utente_id = u.id
@@ -23,7 +23,7 @@ try {
                   ORDER BY pv.data_ora DESC";
     $tutte_visite = $pdo->query($sqlVisite)->fetchAll(PDO::FETCH_ASSOC);
 
-    // 2. Tutti i turni di volontariato
+    //turni di volontariato
     $sqlTurni = "SELECT tv.fascia_oraria, u.nome, u.cognome, u.username 
                  FROM turni_volontariato tv 
                  JOIN utenti u ON tv.utente_id = u.id
@@ -38,7 +38,7 @@ try {
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>Pannello Admin - Prenotazioni</title>
+    <title>Pannello Admin </title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
     

@@ -5,11 +5,10 @@ function getDbConnection($user_type) {
     $port = '3308'; 
     $db = 'gattile_db';
     
-    
     $credentials = [
-        'lecture' => ['user' => 'lecture', 'pass' => 'P@ssw0rd!'],
-        'modifier' => ['user' => 'modifier', 'pass' => 'Str0ng#Admin9'],
-        'registrator' => ['user' => 'registrator', 'pass' => 'ToB31nsert?']
+        'lecture' => ['user' => 'lecture', 'pass' => 'Lecture2026!'],
+        'modifier' => ['user' => 'modifier', 'pass' => 'Modifier2026!'],
+        'registrator' => ['user' => 'registrator', 'pass' => 'Registrator2026!']
     ];
 
     if (!isset($credentials[$user_type])) {

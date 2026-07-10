@@ -8,13 +8,13 @@ document.getElementById('formRegistrazione').addEventListener('submit', function
     const password = document.getElementById('password').value;
     const confermaPassword = document.getElementById('conferma_password').value;
 
-    //Validazione Username: inizio con carattere alfabetico
+    //username: inizio con carattere alfabetico
     const usernameRegex = /^[a-zA-Z]/;
     if (!usernameRegex.test(username)) {
         errori.push("Errore: Lo username deve cominciare con una lettera.");
     }
 
-    //Validazione Password: 8-16 caratteri, 1 maiuscola, 1 minuscola, 1 numero, 1 speciale
+    //password: 8-16 caratteri, 1 maiuscola, 1 minuscola, 1 numero, 1 speciale
     //requisiti minimi:
     //(?=.*[a-z]) 1 minuscola
     //(?=.*[A-Z]) 1 maiuscola
@@ -26,12 +26,11 @@ document.getElementById('formRegistrazione').addEventListener('submit', function
         errori.push("Errore: La password non rispetta i requisiti di sicurezza richiesti.");
     }
 
-    //Verifica corrispondenza password
+    //corrispondenza password
     if (password !== confermaPassword) {
         errori.push("Errore: Le password inserite non coincidono.");
     }
-
-    //Errori
+    //errori
     if (errori.length > 0) {
         e.preventDefault(); 
         errorDiv.innerHTML = errori.join('<br>');

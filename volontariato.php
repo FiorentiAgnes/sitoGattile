@@ -9,7 +9,7 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volontariato - Gattile</title>
+    <title>Volontariato </title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
     
@@ -103,7 +103,6 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
     <?php if ($is_logged_in): ?>
     <script>
         const inputData = document.getElementById('data_turno');
-        // Impedisce di selezionare giorni passati
         inputData.min = new Date().toISOString().split("T")[0];
 
         inputData.addEventListener('change', function() {
@@ -111,14 +110,14 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
             const selectFascia = document.getElementById('orario');
             const btnPrenota = document.getElementById('btn-prenota');
             
-            selectFascia.innerHTML = '<option value="">Verifica in corso...</option>';
+            selectFascia.innerHTML = '<option value="">Verifica in corso...</option>'; //messaggio temporaneo
             selectFascia.disabled = true;
             btnPrenota.disabled = true;
 
             fetch(`api/check_turni.php?data=${dataSelezionata}`)
                 .then(response => response.json())
                 .then(disponibilita => {
-                    selectFascia.innerHTML = '<option value="">-- Scegli un turno --</option>';
+                    selectFascia.innerHTML = '<option value=""> Scegli un turno </option>';
                     selectFascia.disabled = false;
                     btnPrenota.disabled = false;
 
@@ -126,7 +125,7 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
                         { orario: '09:00:00', label: 'Mattina (09:00 - 13:00)' },
                         { orario: '14:00:00', label: 'Pomeriggio (14:00 - 18:00)' }
                     ];
-
+                    //gestione delle opzioni in base alla disponibilità
                     fasce.forEach(fascia => {
                         const iscritti = disponibilita[fascia.orario] || 0;
                         const option = document.createElement('option');
@@ -147,7 +146,7 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
                 });
         });
         document.getElementById('formVolontariato').addEventListener('submit', function(e) {
-            e.preventDefault(); // Blocchiamo l'invio standard della pagina
+            e.preventDefault(); 
             
             const btnPrenota = document.getElementById('btn-prenota');
             btnPrenota.disabled = true;
@@ -162,12 +161,10 @@ $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
             .then(response => response.json())
             .then(data => {
                 if (data.error) {
-                    // INTERCETTATO ERRORE JSON! Lo mostriamo con un alert Vanilla JS
-                    alert("⚠️ ERRORE PRENOTAZIONE:\n" + data.error);
+                    alert("ERRORE PRENOTAZIONE:\n" + data.error);
                     btnPrenota.disabled = false;
                     btnPrenota.innerText = "Prenota Turno";
                 } else if (data.success) {
-                    // Tutto ok, ricarichiamo la pagina per mostrare il banner verde
                     window.location.href = "volontariato.php?successo=1";
                 }
             })

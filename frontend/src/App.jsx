@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-
 function App() {
   const [gatti, setGatti] = useState([]);
   const [ricerca, setRicerca] = useState("");
@@ -58,7 +57,7 @@ function App() {
               onClick={() => toggleSelezione(gatto)}
               style={{ border: isSelezionato ? '3px solid blue' : '1px solid #ccc', padding: '15px', cursor: 'pointer', borderRadius: '8px', width: '280px', backgroundColor: '#fff' }}
             >
-              {/* TRUCCO IMMAGINE: Prova a caricare l'ID. Se fallisce, carica il placeholder! */}
+              {/* gestione immagine*/}
               <img 
                 src={`/sitoGattile/assets/img/gatti/${gatto.id}.jpg`} 
                 alt={`Foto di ${gatto.nome}`} 

@@ -2,11 +2,11 @@
 session_start();
 require_once 'config/db.php';
 
-// Gestione sessione per header dinamico
+//header dinamico
 $is_logged_in = isset($_SESSION['username']);
 $username = $is_logged_in ? $_SESSION['username'] : 'non loggato';
 
-// Peschiamo gli ultimi 2 gatti arrivati usando l'utente in sola lettura
+//ultimi due gatti arrivati
 try {
     $pdo = getDbConnection('lecture');
     $stmt = $pdo->query("SELECT * FROM gatti ORDER BY data_arrivo DESC LIMIT 2");
@@ -21,7 +21,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Gattile</title>
+    <title>Home</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
     
@@ -33,11 +33,10 @@ try {
             <a href="index.php">Home</a>
             <a href="adozioni.php">Adottami</a>
             <a href="volontariato.php">Volontariato</a>
-            
+            //gestione menu in base al login e al ruolo dell'utente
             <?php if (isset($_SESSION['username'])): ?>
                 <a href="mie_prenotazioni.php">Le Mie Prenotazioni</a>
             <?php endif; ?>
-            
             <?php if (isset($_SESSION['is_admin']) && $_SESSION['is_admin']): ?>
                 <a href="inserimento_gatti.php">Gestione Gatti</a>
                 <a href="admin_prenotazioni.php">Prenotazioni Utenti</a>
@@ -71,11 +70,11 @@ try {
             <div class="ultimi-arrivi-container">
                 <?php foreach ($ultimi_arrivi as $gatto): 
                     
-                    // --- TRUCCO IMMAGINE IN PHP ---
-                    // Costruiamo il percorso dove DOVREBBE essere la foto (es: assets/img/gatti/1.jpg)
+                    //immagine php
+                    //costruzione del percorso dell'immagine basata sull'ID del gatto
                     $percorso_ideale = "assets/img/gatti/" . $gatto['id'] . ".jpg";
                     
-                    // Se il file esiste usiamo quello, altrimenti carichiamo il placeholder!
+                    //se il file esiste usiamo quello, altrimenti placeholder
                     $immagine_da_mostrare = file_exists($percorso_ideale) ? $percorso_ideale : "assets/placeholder_gatto.png";
                 ?>
                     <div class="gatto-card">

@@ -5,7 +5,7 @@ $host = '127.0.0.1';
 $port = '3308';      //mia porta MySQL
 $db   = 'gattile_db';
 $user = 'lecture'; //utente con i permessi di SELECT
-$pass = 'P@ssw0rd!';
+$pass = 'Lecture2026!';
 
 try {
     $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4";
@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
 
         } else {
-            //credenziali errate: aggiunto ../
+            //credenziali errate
             header("Location: ../login.php?errore=1");
             exit;
         }

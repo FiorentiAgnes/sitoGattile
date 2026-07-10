@@ -52,9 +52,9 @@ CREATE TABLE IF NOT EXISTS turni_volontariato (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
-CREATE USER IF NOT EXISTS 'lecture'@'localhost' IDENTIFIED BY 'P@ssw0rd!';
-CREATE USER IF NOT EXISTS 'modifier'@'localhost' IDENTIFIED BY 'Str0ng#Admin9';
-CREATE USER IF NOT EXISTS 'registrator'@'localhost' IDENTIFIED BY 'ToB31nsert?';
+CREATE USER IF NOT EXISTS 'lecture'@'localhost' IDENTIFIED BY 'Lecture2026!';
+CREATE USER IF NOT EXISTS 'modifier'@'localhost' IDENTIFIED BY 'Modifier2026!';
+CREATE USER IF NOT EXISTS 'registrator'@'localhost' IDENTIFIED BY 'Registrator2026!';
 
 GRANT SELECT ON gattile_db.* TO 'lecture'@'localhost';
 GRANT SELECT,INSERT,UPDATE ON gattile_db.* TO 'modifier'@'localhost';

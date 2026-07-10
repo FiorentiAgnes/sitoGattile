@@ -8,7 +8,7 @@ if (!isset($_SESSION['username']) || !isset($_SESSION['is_admin']) || !$_SESSION
 }
 $username = $_SESSION['username'];
 
-// Peschiamo tutti i gatti per popolare la tendina di modifica
+//recupero di tutti igatti per popolare la tendina di modifica
 $pdo = getDbConnection('lecture');
 $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -16,7 +16,7 @@ $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::F
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>Area Admin - Gestione Gatti</title>
+    <title>Area Admin</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
     
@@ -48,7 +48,7 @@ $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::F
         <div style="background: #fff9f0; padding: 15px; border-radius: 8px; max-width: 600px; margin-bottom: 20px; border: 1px solid #ff9800;">
             <label for="selettore_modifica"><strong>Vuoi modificare un gatto esistente?</strong></label><br>
             <select id="selettore_modifica" style="width: 100%; padding: 8px; margin-top: 5px;">
-                <option value="">-- NO, CREA UN NUOVO GATTO --</option>
+                <option value=""> NO, INSERISCI UN NUOVO GATTO </option>
                 <?php foreach($lista_gatti as $g): ?>
                     <option value="<?php echo $g['id']; ?>"><?php echo htmlspecialchars($g['nome']); ?></option>
                 <?php endforeach; ?>
@@ -97,7 +97,7 @@ $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::F
                 <div class="form-group full-width" style="background: #eef; padding: 10px; border-radius: 5px;">
                     <label>Carica/Aggiorna Foto (solo JPG/PNG):</label>
                     <input type="file" id="foto_gatto" name="foto_gatto" accept="image/jpeg, image/png">
-                    <small>Se non carichi nulla, manterrà l'immagine precedente (o il placeholder).</small>
+                    <small>Se non carichi nulla, manterrà l'immagine precedente.</small>
                 </div>
             </div>
             
@@ -125,7 +125,7 @@ $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::F
     </footer>
 
     <script>
-        // JS per l'autocompilazione del modulo
+        //JS autocompilazione del modulo
         const gattiData = <?php echo json_encode($lista_gatti); ?>;
         const form = document.getElementById('formGestione');
         const selectModifica = document.getElementById('selettore_modifica');
@@ -167,7 +167,7 @@ $lista_gatti = $pdo->query("SELECT * FROM gatti ORDER BY nome")->fetchAll(PDO::F
             if (peso <= 0) errori.push("Errore: Il peso deve essere maggiore di zero.");
 
             if (errori.length > 0) {
-                e.preventDefault(); // Blocca l'invio
+                e.preventDefault(); 
                 errorDiv.innerHTML = errori.join('<br>');
                 errorDiv.style.display = 'block';
             }

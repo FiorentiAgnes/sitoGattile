@@ -1,5 +1,4 @@
 <?php
-// Avviamo la sessione all'inizio del file per leggere i dati dell'utente
 session_start();
 $username = $_SESSION['username'] ?? 'non loggato';
 $is_logged_in = isset($_SESSION['username']);
@@ -9,7 +8,7 @@ $is_logged_in = isset($_SESSION['username']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adozioni - Gattile</title>
+    <title>Adozioni</title>
     <link rel="stylesheet" href="assets/css/style.css"> 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" crossorigin href="/sitoGattile/frontend/dist/assets/index-C8QtqEuk.css">
@@ -48,7 +47,7 @@ $is_logged_in = isset($_SESSION['username']);
         <h1>Adotta un gatto🐾</h1>
         <p>Esplora i profili dei nostri piccoli ospiti. Scorri le loro storie, seleziona chi ti fa battere il cuore e prenota un incontro dal vivo presso la nostra struttura.</p>
         
-        <!-- Componente React -->
+        <!--Componente React-->
         <script type="module" src="frontend/dist/assets/index-CEtPQdl4.js"></script>
         <div id="root"></div>
 
@@ -62,7 +61,7 @@ $is_logged_in = isset($_SESSION['username']);
             <?php endif; ?>
             
             <?php if ($is_logged_in): ?>
-                <!-- Il form è visibile solo se l'utente è loggato -->
+                <!--form visibile solo se l'utente è loggato -->
                 <form id="formPrenotazione" method="post" action="api/processa_visita.php">
                     <label for="gatto_nome">Gatto selezionato:</label>
                     <input type="text" id="gatto_nome" name="gatto_nome" readonly required>
@@ -74,7 +73,7 @@ $is_logged_in = isset($_SESSION['username']);
                     <button type="submit">Prenota Visita</button>
                 </form>
             <?php else: ?>
-                <!-- Requisito PDF: Avviso se non autenticato -->
+                <!--messaggio visibile solo se l'utente non è loggato -->
                 <p><em>Per poter prenotare una visita conoscitiva, ti invitiamo a effettuare prima l'<a href="login.php">accesso o la registrazione</a>.</em></p>
             <?php endif; ?>
             
@@ -102,10 +101,9 @@ $is_logged_in = isset($_SESSION['username']);
     </footer>
 
     <script>
-        // 1. GESTIONE DELL'EVENTO REACT (Ricezione gatti)
+        //ricezione dei dati dei gatti selezionati dal componente React
         document.addEventListener('gattiSelezionati', function(e) {
             const gattiScelti = e.detail; 
-            
             const gattoIdInput = document.getElementById('gatto_id');
             const gattoNomeInput = document.getElementById('gatto_nome');
             
@@ -115,44 +113,44 @@ $is_logged_in = isset($_SESSION['username']);
             }
         });
 
-        // 2. VALIDAZIONE VANILLA JS DEL FORM DI PRENOTAZIONE
+        //controllo lato client per la prenotazione della visita
         const formPrenotazione = document.getElementById('formPrenotazione');
         const inputDataVisita = document.getElementById('data_visita');
 
         if (formPrenotazione && inputDataVisita) {
             
-            // Impediamo all'utente di cliccare su giorni e orari passati nel calendario
+            //data minima selezionabile
             const oraAttuale = new Date();
-            // Trucchetto per avere il formato YYYY-MM-DDTHH:MM corretto per il fuso orario locale
+            //formato corretto per il campo datetime-local, considerando il fuso orario locale
             oraAttuale.setMinutes(oraAttuale.getMinutes() - oraAttuale.getTimezoneOffset());
             inputDataVisita.min = oraAttuale.toISOString().slice(0, 16);
 
-            // Controllo al momento dell'invio (Submit)
+            //validazione lato client per la prenotazione della visita
             formPrenotazione.addEventListener('submit', function(e) {
                 const dataSelezionata = new Date(inputDataVisita.value);
                 const ora = dataSelezionata.getHours();
                 const gattoId = document.getElementById('gatto_id').value;
                 let errori = [];
 
-                // Controllo 1: Ha selezionato almeno un gatto?
+                //selezione di almeno un gatto
                 if (gattoId === "") {
                     errori.push("Devi selezionare almeno un gatto cliccando sulla sua card.");
                 }
 
-                // Controllo 2: L'orario è fattibile? (Es. apertura 09:00 - chiusura 18:00)
+                //orario ammesso
                 if (ora < 9 || ora >= 18) {
                     errori.push("Le visite sono consentite solo durante l'orario di apertura (dalle 09:00 alle 18:00).");
                 }
 
-                // Controllo 3: Sicurezza aggiuntiva per evitare date nel passato scritte a mano
+                //data futura
                 if (dataSelezionata < new Date()) {
                     errori.push("Non puoi prenotare una visita nel passato.");
                 }
 
-                // Se ci sono errori, blocchiamo l'invio e mostriamo un alert
+                //errori
                 if (errori.length > 0) {
-                    e.preventDefault(); // Blocca l'invio al server PHP!
-                    alert("⚠️ ATTENZIONE:\n\n" + errori.join("\n"));
+                    e.preventDefault();
+                    alert("ATTENZIONE:\n\n" + errori.join("\n"));
                 }
             });
         }

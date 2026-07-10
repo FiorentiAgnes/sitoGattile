@@ -16,8 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $eta = (int)($_POST['eta'] ?? 0);
     $data_arrivo = $_POST['data_arrivo'] ?? '';
     $descrizione = trim($_POST['descrizione'] ?? '');
-    
-    // Nuovi Campi
     $peso = (float)($_POST['peso'] ?? 0.0);
     $sesso = $_POST['sesso'] ?? 'M';
     $lunghezza_pelo = $_POST['lunghezza_pelo'] ?? 'Corto';
@@ -27,16 +25,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo = getDbConnection('modifier');
 
         if ($gatto_id === '') {
-            // È UN INSERIMENTO NUOVO
+            //inserimento nuovo
             $sql = "INSERT INTO gatti (nome, razza, colore_mantello, eta, data_arrivo, descrizione, peso, sesso, lunghezza_pelo, colore_occhi) 
                     VALUES (:nome, :razza, :colore_mantello, :eta, :data_arrivo, :descrizione, :peso, :sesso, :lunghezza_pelo, :colore_occhi)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':nome'=>$nome, ':razza'=>$razza, ':colore_mantello'=>$colore_mantello, ':eta'=>$eta, ':data_arrivo'=>$data_arrivo, ':descrizione'=>$descrizione, ':peso'=>$peso, ':sesso'=>$sesso, ':lunghezza_pelo'=>$lunghezza_pelo, ':colore_occhi'=>$colore_occhi]);
             
-            // Prendiamo l'ID appena generato
             $id_definitivo = $pdo->lastInsertId();
         } else {
-            // È UNA MODIFICA
+            //modifica
             $sql = "UPDATE gatti SET nome=:nome, razza=:razza, colore_mantello=:colore_mantello, eta=:eta, data_arrivo=:data_arrivo, descrizione=:descrizione, peso=:peso, sesso=:sesso, lunghezza_pelo=:lunghezza_pelo, colore_occhi=:colore_occhi 
                     WHERE id=:id";
             $stmt = $pdo->prepare($sql);
@@ -45,11 +42,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id_definitivo = $gatto_id;
         }
 
-        // --- GESTIONE UPLOAD IMMAGINE FANTASMA ---
+        //upload immagine
         if (isset($_FILES['foto_gatto']) && $_FILES['foto_gatto']['error'] === UPLOAD_ERR_OK) {
             $cartella_destinazione = '../assets/img/gatti/';
             
-            // Se la cartella non esiste, la crea in automatico!
             if (!is_dir($cartella_destinazione)) {
                 mkdir($cartella_destinazione, 0777, true);
             }
@@ -57,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nome_file_finale = $id_definitivo . '.jpg';
             $percorso_completo = $cartella_destinazione . $nome_file_finale;
 
-            // Sposta il file dal file temporaneo alla cartella definitiva
+            //spostamento file caricato nella cartella destinazione
             move_uploaded_file($_FILES['foto_gatto']['tmp_name'], $percorso_completo);
         }
 

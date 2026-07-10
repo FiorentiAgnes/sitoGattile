@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+//reindirizzamento in base al ruolo dell'utente se già loggato
 if (isset($_SESSION['username'])) { 
     if (isset($_SESSION['is_admin']) && $_SESSION['is_admin']) {
         header("Location: inserimento_gatti.php");
@@ -9,7 +9,7 @@ if (isset($_SESSION['username'])) {
     }
     exit;
 }
-
+//recupero username nel cookie se presente
 $saved_username = isset($_COOKIE['ricordami']) ? $_COOKIE['ricordami'] : '';
 ?>
 <!DOCTYPE html>
@@ -17,7 +17,7 @@ $saved_username = isset($_COOKIE['ricordami']) ? $_COOKIE['ricordami'] : '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Gattile</title>
+    <title>Login</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
     <link rel="stylesheet" href="assets/css/style.css"> 
 </head>
@@ -90,7 +90,7 @@ $saved_username = isset($_COOKIE['ricordami']) ? $_COOKIE['ricordami'] : '';
             <p>&copy; 2026  Gattile </p>
         </div>
     </footer>
-
+    <!--file JS per validazione lato client del form di login-->
     <script src="assets/js/login.js"></script>
 </body>
 </html>
