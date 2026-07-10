@@ -66,7 +66,7 @@ $saved_username = isset($_COOKIE['ricordami']) ? $_COOKIE['ricordami'] : '';
                 </label>
             </div>
 
-            <button type="submit">Accedi</button>
+            <button type="submit" id="btn_login">Accedi</button>
             <div id="errorMsg" style="color: red; margin-top: 10px; display: none;"></div>
         </form>
     </main>

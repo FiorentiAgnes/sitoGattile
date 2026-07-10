@@ -71,7 +71,7 @@ if (isset($_SESSION['username'])) {
                 <input type="password" id="conferma_password" name="conferma_password" required>
             </div>
 
-            <button type="submit">Registrati</button>
+            <button type="submit" id="btn_registrati">Registrati</button>
             <p style="margin-top: 15px; font-size: 0.9em;">Hai già un account? <a href="login.php">Accedi qui</a>.</p>
         </form>
     </main>

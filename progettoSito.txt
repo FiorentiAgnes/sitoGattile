@@ -1,0 +1,43 @@
+Scelte Progettuali - Sito Web GATTILE
+
+1) React e Vanilla JS
+Nella pagina delle adozioni, in cui sono presenti le card interattive dei gatti e il form di prenotazione, 
+è stata implementata un'architettura ibrida che integra un modulo React all'interno di una classica applicazione PHP. 
+Il modulo React è stato compilato utilizzando Vite. Vite compila i componenti JSX in asset statici (JavaScript e CSS all'interno della cartella di distribuzione "dist"),
+i quali vengono poi inclusi dinamicamente in "adozioni.php" tramite tag script di tipo "module".
+Per far comunicare l'ambiente React isolato con il form gestito in Vanilla JS, è stato utilizzato un CustomEvent ("gattiSelezionati") trasmesso sull'oggetto globale "document". 
+Disaccoppiamento: React gestisce il Virtual DOM, il filtraggio e lo stato delle selezioni, limitandosi a notificare al browser i dati tramite l'evento. 
+Lo script Vanilla JS agisce da listener (addEventListener). Successivamente alla rilevazione dell'evento, estrae i dati per popolare i campi nascosti del form. 
+
+2) Database
+Nell'accesso al database sono stati attribuiti privilegi minimi ai vari tipi di utente.
+Come richiesto, non è stato utilizzato in nessun caso l'utente di sistema. 
+Creazione di 3 utenti specifici per differenziare i ruoli e le operazioni possibili:
+-lecture: operazioni di SELECT. Utilizzato nelle pagine pubbliche, ad esempio per la lettura e la selezione dei dati dei gatti.
+-registrator: operazioni di INSERT nella tabella utenti. Usato unicamente nella pagina di registrazione per l'inserimento di nuovi utenti.
+-modifier: operazioni di SELECT, INSERT e UPDATE. Principalmente utilizzato nelle pagine degli amministratori per gestire turni, visite, inserimenti e modifiche.
+
+3) Validazione Client-Side e Server-Side
+I vincoli per la sicurezza delle password e il limite massimo di capienza per i turni di volontariato, sono stati implementati
+con un doppio livello di controllo. 
+Lato client, il codice Vanilla JS fornisce un feedback asincrono (chiamate fetch API) vietando dinamicamente l'interazione con elementi non validi. 
+Il backend PHP esegue verifiche di integrità indipendenti restituendo risposte JSON strutturate per la corretta gestione e visualizzazione degli errori.
+
+4) Scelta autonoma aggiuntiva 
+Integrazione di due pagine per rendere il sistema più completo e coerente con un reale caso d'uso:
+-"mie_prenotazioni.php": visualizzazione delle prenotazioni, come visite e turni di volontariato, degli utenti
+-"admin_prenotazioni.php": riservata agli amministratori, monitoraggio delle prenotazioni degli utenti.
+
+5) Immagini 
+Per assecondare le specifiche progettuali e per rendere il sito visivamente gradevole, è stato implementato un sistema
+per la gestione dinamica delle foto dei gatti. Non dovendo modificare la struttura del database, i file multimediali non 
+vengono salvati al suo interno, ma vengono archiviati nel file system del server. 
+Il collegamento avviene rinominando fisicamente l'immagine caricata con lo stesso ID del gatto corrispondente.
+È stato inoltre sviluppato un meccanismo di fallback condizionale: durante il rendering delle card, il sistema verifica l'effettiva esistenza del file immagine sul server. 
+Qualora l'amministratore non abbia ancora caricato una foto reale, il sistema inietta automaticamente un'immagine placeholder standard, garantendo che l'interfaccia utente non sia compromessa
+e rimanga sempre esteticamente coerente.
+
+6) Accessibilità e Responsività
+Rispetto degli standard W3C. Separazione logica dell'HTML (utilizzo di tag semantici come main, header, nav) dal CSS.
+Implementazione di misure relative e Media Queries, di Flexbox e Grid per avere un layout adattabile ai vari dispositivi. 
+Aggiunto del focus visibile da tastiera per garantire la navigazione anche tramite "Tab".

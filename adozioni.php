@@ -70,7 +70,7 @@ $is_logged_in = isset($_SESSION['username']);
                     <label for="data_visita">Data e ora visita:</label>
                     <input type="datetime-local" id="data_visita" name="data_visita" required>
                     
-                    <button type="submit">Prenota Visita</button>
+                    <button type="submit" id="btn_prenota">Prenota Visita</button>
                 </form>
             <?php else: ?>
                 <!--messaggio visibile solo se l'utente non è loggato -->

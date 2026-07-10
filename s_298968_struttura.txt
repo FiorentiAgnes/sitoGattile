@@ -1,0 +1,8 @@
+index.php
+login.php,form:loginForm,text:username,password:password,checkbox:ricordami,submit:btn_login
+registrazione.php,form:formRegistrazione,text:nome,text:cognome,text:indirizzo,text:username,password:password,password:conferma_password,submit:btn_registra
+adozioni.php,form:formPrenotazione,text:gatto_nome,hidden:gatto_id,datetime-local:data_visita,submit:btn_visita
+volontariato.php,form:formVolontariato,date:data_turno,select:orario,submit:btn_prenota
+inserimento_gatti.php,select:selettore_modifica,form:formGestione,hidden:gatto_id,text:nome,text:razza,select:sesso,number:eta,text:colore_mantello,select:lunghezza_pelo,text:colore_occhi,number:peso,date:data_arrivo,textarea:descrizione,file:foto_gatto,submit:btn_submit
+mie_prenotazioni.php
+admin_prenotazioni.php
